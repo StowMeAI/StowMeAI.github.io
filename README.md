@@ -2,7 +2,7 @@
 
 A beta landing page for StowMe. It explains why the app exists: you save something because you’ll need it, then you remember one detail and can’t find the thing. The page shows one saved pasta reel being asked for and brought back, and collects interest for an early version.
 
-The header switches between light and dark. With no saved choice, the page follows the system. A saved choice is kept in `localStorage` as `theme`. In dark mode the sample phone uses the app’s dark canvas, surface, and field colors. The paper notice stays light.
+The header switches between light and dark with a sun and moon control. With no saved choice, the page follows the system. A saved choice is kept in `localStorage` as `theme`. In dark mode the sample phone uses the app’s dark canvas, surface, and field colors. A privacy section says what you save stays on the iPhone and is not sent anywhere else, and that a heavy task may later use a cloud provider.
 
 ## Run it
 

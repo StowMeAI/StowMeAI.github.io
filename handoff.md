@@ -40,9 +40,10 @@ Do not reopen these unless the owner asks.
 4. Events `#events`: the same kind of scroll story as the reel, directly after it. The Film Club photo is saved, the student asks “Hey, do I have any upcoming events?”, and the reply is the date, time, and place in that photo: Friday, December 12; 7:00 PM; Student Center, Room 214. It pins on a wide screen, stacks on a phone, and reverses with the scroll.
 5. Voice note: “A voice note works the same way.” The marked line is “Film Club, Friday at 7, Student Center.”
 6. Vision: “Why we’re making it.” Three benefits only. A small cluster, including the reel and the club. Not a feature grid, roadmap, or coming-soon list.
-7. Signup `#waitlist`: “Want to try it early?” Email plus “I’d like to test the beta” or “Keep me updated.”
-8. Connect: “Follow along.” and “Want to write to us?” Buttons appear only when `INSTAGRAM_URL` or `CONTACT_URL` is a real URL.
-9. Footer: brand, plus Instagram, contact, and privacy only when those URLs are set.
+7. Privacy: “Your life. Your data.” What you save stays on the iPhone and is not sent anywhere else. A disclaimer says this is subject to change if a heavy task later needs a cloud provider.
+8. Signup `#waitlist`: “Want to try it early?” Email plus “I’d like to test the beta” or “Keep me updated.”
+9. Connect: “Follow along.” and “Want to write to us?” Buttons appear only when `INSTAGRAM_URL` or `CONTACT_URL` is a real URL.
+10. Footer: brand, plus Instagram, contact, and privacy only when those URLs are set.
 
 ## Copy and claim limits
 
@@ -53,7 +54,7 @@ Do not explain the whole product. Do not claim:
 - video-content analysis (video storage exists; analysis is still being developed)
 - that saving a social link means the video was watched or transcribed
 - an unrestricted AI assistant
-- “100% offline” or “nothing ever leaves your phone”
+- Apple Intelligence, or that every future task will stay on the phone. The privacy section does say what you save is not sent anywhere else today, with a note that a heavy task may later use a cloud provider.
 - cloud sync, perfect recall, certifications, pricing, public availability, testimonials, or usage stats
 
 The broader vision is “what we are building,” not a shipped feature list.
