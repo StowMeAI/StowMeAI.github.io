@@ -4,24 +4,21 @@ export function Privacy() {
       <div className="wrap privacy-grid">
         <div>
           <h2 id="privacy-title">Your life. Your data.</h2>
-          <p className="lede">
-            What you save in StowMe stays on your iPhone. It is not sent anywhere else.
-          </p>
+          <p className="lede">Personal AI should stay personal.</p>
         </div>
         <div>
           <ul className="privacy-points">
             <li>
-              <strong>On the phone.</strong>
-              A photo, a note, or a reel you saved is read on the device.
+              <strong>On-device AI</strong>
+              StowMe can read text in a saved photo right on your iPhone.
             </li>
             <li>
-              <strong>Not sent elsewhere.</strong>
-              StowMe does not send what you save to a server or anyone else.
+              <strong>Saved on your iPhone</strong>
+              What you save in StowMe is stored on your device.
             </li>
           </ul>
           <p className="disclaimer">
-            This is subject to change. A heavy task the phone can’t support may later be handled by a cloud
-            provider.
+            Some tasks may use cloud processing in the future.
           </p>
         </div>
       </div>

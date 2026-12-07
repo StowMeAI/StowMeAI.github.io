@@ -5,15 +5,11 @@ export function Vision() {
     <section className="section vision" aria-labelledby="vision-title">
       <div className="wrap vision-grid">
         <div>
-          <h2 id="vision-title">Why we’re making it.</h2>
-          <p className="lede">
-            People save things they expect to need again. The hard part is later, when a fragment is all
-            that’s left. StowMe is meant to close that gap.
-          </p>
+          <h2 id="vision-title">Just stow it.</h2>
           <ul className="benefits">
-            <li>Keep the reel, the photo, the note, the link.</li>
-            <li>Get back to the useful detail without digging through everything.</li>
-            <li>Have it ready in ordinary life, when you actually need it.</li>
+            <li>Keep photos, voice notes, and links together.</li>
+            <li>Let StowMe pick out details like dates and places.</li>
+            <li>Ask for the original or just the detail you need.</li>
           </ul>
         </div>
         <div

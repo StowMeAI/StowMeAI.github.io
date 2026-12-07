@@ -103,8 +103,7 @@ export function SignupForm({ configured, status, privacyUrl }: SignupFormProps) 
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <p className="consent" id="signup-consent">
-        We’ll email you about the option you choose: a note when there’s a beta to try, or occasional updates.
-        Sending this registers your interest. It does not give you the app.
+        We’ll only email you about the option you choose.
         {privacyUrl ? (
           <>
             {" "}

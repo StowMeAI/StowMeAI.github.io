@@ -3,9 +3,9 @@ export function VoiceNote() {
     <section className="section voice" aria-labelledby="voice-title">
       <div className="wrap voice-grid">
         <div>
-          <h2 id="voice-title">A voice note works the same way.</h2>
+          <h2 id="voice-title">Find the part you said out loud.</h2>
           <p className="lede">
-            You can ask out loud, too. The part you need stays marked, so you can get back to it.
+            StowMe can find the line you need in a voice note and show you where you said it.
           </p>
         </div>
         <figure className="voice-card">
@@ -18,7 +18,7 @@ export function VoiceNote() {
             </g>
           </svg>
           <p className="transcript">
-            Do I have anything coming up?{" "}
+            Quick reminder. I told Maya I’d meet her there.{" "}
             <mark>
               Film Club, Friday at 7, Student Center.
               <span className="time">0:06</span>

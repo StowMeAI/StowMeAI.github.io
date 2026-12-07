@@ -1,8 +1,8 @@
 # StowMe website
 
-A beta landing page for StowMe. It explains why the app exists: you save something because you’ll need it, then you remember one detail and can’t find the thing. The page shows one saved pasta reel being asked for and brought back, and collects interest for an early version.
+A beta landing page for StowMe. The page shows how a detail you remember can help you find a saved reel or pull up the time and place from a flyer. It also collects interest for an early version.
 
-The header switches between light and dark with a sun and moon control. With no saved choice, the page follows the system. A saved choice is kept in `localStorage` as `theme`. In dark mode the sample phone uses the app’s dark canvas, surface, and field colors. A privacy section says what you save stays on the iPhone and is not sent anywhere else, and that a heavy task may later use a cloud provider.
+The header switches between light and dark with a sun and moon control. With no saved choice, the page follows the system. A saved choice is kept in `localStorage` as `theme`. In dark mode the sample phone uses the app’s dark canvas, surface, and field colors. The privacy section describes on-device storage and photo text recognition, with a note about possible future cloud processing.
 
 ## Run it
 
@@ -46,7 +46,7 @@ The form posts without JavaScript. With JavaScript it stays on the page and show
 
 ## Scroll story
 
-One saved pasta reel moves through three states in the sample chat: the reel is saved, you ask where the lemon recipe from a couple of weeks ago went, and StowMe answers with that reel. On a wide screen with motion allowed, that sequence sticks and follows the scroll in both directions. Phones, reduced motion, and browsers without JavaScript get the three scenes in a stack. The Film Club photo has the same scroll: the photo is saved, you ask “Hey, do I have any upcoming events?”, and Friday, December 12, 7:00 PM, Student Center, Room 214 come back. A short voice-note sample does not play audio. The reel reply returns the reel you saved. It does not claim the video was watched or transcribed.
+In the first sample, you save a pasta reel link, ask for the lemon pasta reel, and get the original back. In the second, you save a Film Club flyer, ask “When’s Film Club?”, and get the time and place from the photo. Both stories use a single sticky phone on desktop and mobile when the viewport is at least 650 pixels tall and motion is allowed. The phone follows the scroll in both directions. Shorter viewports, reduced motion, and browsers without JavaScript get the scenes in a stack. A short voice-note sample shows a timestamped line from a transcript without playing audio.
 
 Sample interface drawings are labeled “Sample preview”. They are not screenshots of the iPhone app.
 
@@ -57,7 +57,8 @@ Checked on December 6, 2026:
 - `npm test`: 12 tests passed, covering closed signup, a real registration, the honeypot, invalid input, upstream failure, rate limiting, origin checks, tickets, and site URL parsing.
 - `npx tsc --noEmit` and `npx eslint .` completed with no errors.
 - `npm run build` completed. The page is a partial prerender. `POST /api/signup` stays dynamic.
-- Desktop browser: the hero fills the first screen. The workshop story sticks and moves from the saved notice, to its words and summary, to a search for “repair workshop.” Scrolling back returns to the saved notice.
+- Chrome scroll check at 1200×720 and 390×720: both phone previews show the saved item, the question, and the result as the scroll advances. Scrolling back restores the earlier screens. The Film Club details fit inside the phone at both widths.
+- At 390×600, both stories use the stacked scenes.
 - With reduced motion, the three scenes stack in normal document flow and the pinned stage is not used.
 - At a 390px width, the page does not scroll sideways. The headline and waitlist come before the phone. The signup section says an email cannot be saved, and the button is disabled.
 - With no signup endpoint, `POST /api/signup` returns 503 and does not include the address in the response.

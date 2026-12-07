@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { PreviewPhone, type PreviewScene } from "./preview-phone";
+import { PreviewPhone, reelQuestion, type PreviewScene } from "./preview-phone";
 
 export type StoryScene = {
   caption: string;
@@ -28,38 +28,40 @@ export function ScrollSequence({
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    const sticky = section?.querySelector<HTMLElement>(".story-sticky");
+    if (!section || !sticky) return;
 
-    const wide = window.matchMedia("(min-width: 960px)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = window.matchMedia("(min-height: 650px) and (prefers-reduced-motion: no-preference)");
     let ctx: { revert: () => void } | null = null;
-    let cancelled = false;
+    let setupVersion = 0;
 
     const destroy = () => {
       ctx?.revert();
       ctx = null;
+      section.classList.remove("is-animated");
     };
 
     const setup = async () => {
+      const version = ++setupVersion;
       destroy();
-      section.classList.remove("story-static");
-      if (cancelled || !wide.matches || reduce.matches) return;
+      if (!motion.matches) return;
       try {
         const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
           import("gsap"),
           import("gsap/ScrollTrigger"),
         ]);
-        if (cancelled || !wide.matches || reduce.matches) return;
+        if (version !== setupVersion || !motion.matches) return;
         gsap.registerPlugin(ScrollTrigger);
-        const headerHeight =
-          getComputedStyle(document.documentElement).getPropertyValue("--header-h").trim() || "4.5rem";
+        const stickyTop = () => Number.parseFloat(getComputedStyle(sticky).top);
+        section.classList.add("is-animated");
 
-        ctx = gsap.context(() => {
+        const context = gsap.context(() => {}, section);
+        ctx = context;
+        context.add(() => {
           const sceneEls = gsap.utils.toArray<HTMLElement>(".story-scene");
           const setActive = (index: number) => {
             sceneEls.forEach((scene, i) => {
               scene.classList.toggle("is-active", i === index);
-              scene.classList.toggle("is-inactive", i !== index);
             });
           };
           setActive(0);
@@ -68,12 +70,12 @@ export function ScrollSequence({
             defaults: { ease: "none" },
             scrollTrigger: {
               trigger: section,
-              start: `top ${headerHeight}`,
-              end: "bottom bottom",
+              start: () => `top ${stickyTop()}px`,
+              end: () => `bottom ${stickyTop() + sticky.offsetHeight}px`,
               scrub: true,
               onUpdate: (self) => {
                 const progress = self.progress;
-                setActive(progress < 0.34 ? 0 : progress < 0.67 ? 1 : 2);
+                setActive(progress < 1 / 3 ? 0 : progress < 2 / 3 ? 1 : 2);
               },
             },
           });
@@ -86,10 +88,10 @@ export function ScrollSequence({
             .fromTo(".story-stage .layer-found", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.36 }, 2)
             .fromTo(".story-stage .story-reply", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 2.22)
             .to({}, { duration: 0.01 }, 3);
-        }, section);
+        });
         ScrollTrigger.refresh();
       } catch {
-        if (!cancelled) section.classList.add("story-static");
+        if (version === setupVersion) destroy();
       }
     };
 
@@ -97,12 +99,10 @@ export function ScrollSequence({
     const onChange = () => {
       void setup();
     };
-    wide.addEventListener("change", onChange);
-    reduce.addEventListener("change", onChange);
+    motion.addEventListener("change", onChange);
     return () => {
-      cancelled = true;
-      wide.removeEventListener("change", onChange);
-      reduce.removeEventListener("change", onChange);
+      setupVersion += 1;
+      motion.removeEventListener("change", onChange);
       destroy();
     };
   }, []);
@@ -139,18 +139,18 @@ export function ScrollSequence({
 
 const scenes = [
   {
-    caption: "You save the reel.",
-    text: "Lemon ricotta pasta stays in StowMe as the reel you kept.",
+    caption: "Save it for later.",
+    text: "Keep the link to that lemon ricotta pasta reel.",
     scene: "saved" as const,
   },
   {
-    caption: "You ask for it your way.",
-    text: "“Hey, I saved some lemon recipe a couple weeks ago, where is it?”",
+    caption: "Ask for it.",
+    text: `“${reelQuestion}”`,
     scene: "ask" as const,
   },
   {
-    caption: "That reel comes back.",
-    text: "StowMe answers, “Here’s the reel from a couple weeks ago,” and shows that same reel.",
+    caption: "Get the original back.",
+    text: "StowMe brings back the reel you saved.",
     scene: "found" as const,
   },
 ];
@@ -160,8 +160,8 @@ export function ScrollStory() {
     <ScrollSequence
       id="how-it-works"
       titleId="story-title"
-      title="Ask, and the reel comes back."
-      intro="You save a lemon recipe reel. A couple of weeks later you ask where it went, and StowMe returns that reel."
+      title="That reel you saved."
+      intro="Two weeks later, all you remember is the lemon pasta."
       scenes={scenes}
       phone={(scene, decorative) => <PreviewPhone scene={scene} decorative={decorative} />}
     />

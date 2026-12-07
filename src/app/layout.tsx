@@ -20,14 +20,15 @@ const serif = Instrument_Serif({
 
 export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteConfig().origin;
+  const title = "StowMe | Find what you saved";
   const description =
-    "You keep a reel, a photo, or a note because you’ll need it later. StowMe is an iPhone app in development, so you can find it again from the detail you remember.";
+    "Save reels, photos, and notes. Find them again by asking about the detail you remember. StowMe is an iPhone app in development.";
   return {
     metadataBase: origin ? new URL(origin) : undefined,
-    title: "StowMe — Get back to what you saved.",
+    title,
     description,
     openGraph: {
-      title: "StowMe — Get back to what you saved.",
+      title,
       description,
       siteName: "StowMe",
       type: "website",

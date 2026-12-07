@@ -3,6 +3,8 @@ import { ReelStill } from "./reel-still";
 
 export type PreviewScene = "saved" | "ask" | "found" | "all";
 
+export const reelQuestion = "Can you find that lemon pasta reel I saved?";
+
 function ChatChrome() {
   return (
     <div className="chat-top">
@@ -80,14 +82,14 @@ function SavedReel() {
 }
 
 function AskBubble() {
-  return <p className="ask-bubble">Hey, I saved some lemon recipe a couple weeks ago, where is it?</p>;
+  return <p className="ask-bubble">{reelQuestion}</p>;
 }
 
 function ReelReply() {
   return (
     <div className="reel-reply story-reply">
       <p className="assistant-name">StowMe</p>
-      <p className="assistant-line">Here’s the reel from a couple weeks ago.</p>
+      <p className="assistant-line">Here’s the reel you saved.</p>
       <div className="video-card">
         <div className="reel-thumb">
           <ReelStill />

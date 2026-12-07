@@ -4,6 +4,8 @@ import { EventPhoto } from "./event-photo";
 import { PhoneFrame, type PreviewScene } from "./preview-phone";
 import { ScrollSequence, type StoryScene } from "./scroll-story";
 
+const eventQuestion = "When’s Film Club?";
+
 const facts = [
   { label: "Date", value: "Friday, December 12" },
   { label: "Time", value: "7:00 PM" },
@@ -12,18 +14,18 @@ const facts = [
 
 const scenes: StoryScene[] = [
   {
-    caption: "You save the photo.",
-    text: "The Film Club photo stays in StowMe, poster and all.",
+    caption: "Snap a photo.",
+    text: "Save the Film Club flyer in StowMe.",
     scene: "saved",
   },
   {
-    caption: "You ask what’s coming up.",
-    text: "“Hey, do I have any upcoming events?”",
+    caption: "Ask what you need.",
+    text: `“${eventQuestion}”`,
     scene: "ask",
   },
   {
-    caption: "The plans come back.",
-    text: "StowMe answers with Friday, December 12, 7:00 PM, Student Center, Room 214.",
+    caption: "Get the time and place.",
+    text: "Friday, December 12 at 7:00 PM in the Student Center, Room 214.",
     scene: "found",
   },
 ];
@@ -46,15 +48,15 @@ export function EventPhone({ scene, decorative = false }: { scene: PreviewScene;
       ) : null}
       {showAsk ? (
         <div className={scene === "ask" ? "layer layer-ask is-static" : "layer layer-ask"}>
-          <p className="ask-bubble">Hey, do I have any upcoming events?</p>
+          <p className="ask-bubble">{eventQuestion}</p>
         </div>
       ) : null}
       {showFound ? (
         <div className={scene === "found" ? "layer layer-found is-static" : "layer layer-found"}>
-          <p className="ask-bubble">Hey, do I have any upcoming events?</p>
+          <p className="ask-bubble">{eventQuestion}</p>
           <div className="story-reply">
             <p className="assistant-name">StowMe</p>
-            <p className="assistant-line">Yes. It’s on the photo you saved.</p>
+            <p className="assistant-line">Here’s what the flyer says.</p>
             <div className="reply-photo">
               <EventPhoto />
             </div>
@@ -78,8 +80,8 @@ export function Events() {
     <ScrollSequence
       id="events"
       titleId="events-title"
-      title="A photo from a club."
-      intro="You saved a photo from Film Club. You ask if anything is coming up, and the date, time, and place on that photo come back."
+      title="The details are in the photo."
+      intro="You remember taking a picture of the flyer. Now you need to know when to show up."
       scenes={scenes}
       phone={(scene, decorative) => <EventPhone scene={scene} decorative={decorative} />}
     />

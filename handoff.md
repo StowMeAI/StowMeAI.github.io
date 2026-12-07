@@ -4,7 +4,7 @@ Use this file to continue the StowMe website. The first version is implemented a
 
 ## What this is
 
-A one-page marketing site for StowMe, an iPhone app in development. It explains the promise, shows one saved reel being asked for and brought back, and collects interest for an early version.
+A one-page marketing site for StowMe, an iPhone app in development. It shows a saved reel and a saved flyer being found again by asking, and collects interest for an early version.
 
 Package name: `stowme-web`. Stack: Next.js 16.5.0 (App Router), React 19.3.1, TypeScript, GSAP 3.15.1 + ScrollTrigger. Tests use `node:test` via `tsx`.
 
@@ -35,14 +35,14 @@ Do not reopen these unless the owner asks.
 ## Page, in order
 
 1. Header: mark, wordmark, text link to `#waitlist`.
-2. Hero: “An iPhone app in development.” Headline “Get back to what you saved.” The paragraph states the mission in plain speech: you keep something because you’ll need it, then you remember one detail and can’t find the thing. Primary button to `#waitlist`. Secondary “See how it works” to `#how-it-works`. The phone shows the Film Club photo reply, not the lemon recipe. There is no extra card beside it. The copy and phone sit together in the middle of the first screen. The hero fills the first desktop viewport so the story phone does not peek in.
-3. Scroll story `#how-it-works`. One saved reel through three states in the chat: you saved it, you ask “Hey, I saved some lemon recipe a couple weeks ago, where is it?”, StowMe answers “Here’s the reel from a couple weeks ago.” The reel is “Lemon ricotta pasta.” Do not claim the video was watched or transcribed.
-4. Events `#events`: the same kind of scroll story as the reel, directly after it. The Film Club photo is saved, the student asks “Hey, do I have any upcoming events?”, and the reply is the date, time, and place in that photo: Friday, December 12; 7:00 PM; Student Center, Room 214. It pins on a wide screen, stacks on a phone, and reverses with the scroll.
-5. Voice note: “A voice note works the same way.” The marked line is “Film Club, Friday at 7, Student Center.”
-6. Vision: “Why we’re making it.” Three benefits only. A small cluster, including the reel and the club. Not a feature grid, roadmap, or coming-soon list.
-7. Privacy: “Your life. Your data.” What you save stays on the iPhone and is not sent anywhere else. A disclaimer says this is subject to change if a heavy task later needs a cloud provider.
-8. Signup `#waitlist`: “Want to try it early?” Email plus “I’d like to test the beta” or “Keep me updated.”
-9. Connect: “Follow along.” and “Want to write to us?” Buttons appear only when `INSTAGRAM_URL` or `CONTACT_URL` is a real URL.
+2. Hero: “An iPhone app in development.” Headline “Where did I save that?” Supporting line: “Save reels, photos, and notes in StowMe. When you need something back, just ask about the detail you remember.” Primary button to `#waitlist`. Secondary “See how it works” to `#how-it-works`. The phone shows the Film Club flyer reply: Friday, December 12 at 7:00 PM, Student Center, Room 214. There is no extra card beside it. The copy and phone sit together in the middle of the first screen.
+3. Scroll story `#how-it-works`. Title “That reel you saved.” Three states: “Save it for later.”, “Ask for it.”, “Get the original back.” The question is “Can you find that lemon pasta reel I saved?” The reply is “Here’s the reel you saved.” The reel is “Lemon ricotta pasta.” Do not claim the video was watched or transcribed.
+4. Events `#events`, directly after the reel. Title “The details are in the photo.” Three states: “Snap a photo.”, “Ask what you need.”, “Get the time and place.” The question is “When’s Film Club?” The reply is “Here’s what the flyer says.” with Friday, December 12, 7:00 PM, Student Center, Room 214.
+5. Voice note: “Find the part you said out loud.” The marked line is “Film Club, Friday at 7, Student Center.” at 0:06. No audio and no play button.
+6. Vision: “Just stow it.” Three benefits: keep photos, voice notes, and links together; pick out details like dates and places; ask for the original or just the detail. A small cluster, including the reel and the club. Not a feature grid, roadmap, or coming-soon list.
+7. Privacy: “Your life. Your data.” Lede “Personal AI should stay personal.” Points: “On-device AI” (read text in a saved photo on the iPhone) and “Saved on your iPhone.” Disclaimer: “Some tasks may use cloud processing in the future.”
+8. Signup `#waitlist`: “Want to try StowMe?” Email plus “I’d like to test the beta” or “Keep me updated.” Consent: “We’ll only email you about the option you choose.”
+9. Connect: “Follow the build.” and “Have a question or an idea?” Buttons appear only when `INSTAGRAM_URL` or `CONTACT_URL` is a real URL. Missing links say they aren’t available yet.
 10. Footer: brand, plus Instagram, contact, and privacy only when those URLs are set.
 
 ## Copy and claim limits
@@ -54,7 +54,7 @@ Do not explain the whole product. Do not claim:
 - video-content analysis (video storage exists; analysis is still being developed)
 - that saving a social link means the video was watched or transcribed
 - an unrestricted AI assistant
-- Apple Intelligence, or that every future task will stay on the phone. The privacy section does say what you save is not sent anywhere else today, with a note that a heavy task may later use a cloud provider.
+- “nothing ever leaves your phone,” Apple Intelligence, or that every future task will stay on the phone. The privacy section says photo text is read on the iPhone and what you save is stored on the device, and that some tasks may use cloud processing in the future.
 - cloud sync, perfect recall, certifications, pricing, public availability, testimonials, or usage stats
 
 The broader vision is “what we are building,” not a shipped feature list.
@@ -68,7 +68,7 @@ Warm paper, dark type, restrained yellow. Original identity with Apple-like paci
 - Amber `#BC8C34` is decorative only. It fails as text.
 - Disabled button: `#f6edb0` with `#4e493f` text and an inset hairline, so it stays visible on the `#e7dfd2` card
 - Header height `--header-h: 4.5rem`, solid paper, not glass
-- Dark mode follows the system, and the header Dark/Light control stores a choice in `localStorage` under `theme`. The page uses warm near-black paper. The phone preview switches to the app’s dark colors: black canvas `#000000`, surface `#1C1C1E`, field `#2C2C2E`. The reel picture stays warm, because it is a picture. Yellow buttons keep dark text.
+- Dark mode follows the system. The header control is a sun, a switch, and a moon. A saved choice is stored in `localStorage` under `theme`. The page uses warm near-black paper. The phone preview switches to the app’s dark colors: black canvas `#000000`, surface `#1C1C1E`, field `#2C2C2E`. The reel and flyer pictures stay as drawn. Yellow buttons keep dark text.
 - Mark: `public/mark.png` (transparent) and `src/app/icon.png`. Yellow question-mark pencil. Do not replace it with a generic logo.
 - Fonts: Instrument Sans and Instrument Serif via `next/font/google`
 
@@ -78,11 +78,11 @@ Avoid purple or blue AI gradients, orbs, particles, neural-net graphics, glass c
 
 Native document scroll. No smooth-scroll library. GSAP and ScrollTrigger only, imported inside `useLayoutEffect` in `src/components/scroll-story.tsx`.
 
-- Large screens (`min-width: 960px`) with motion allowed: CSS `position: sticky` pins the stage. GSAP scrubs a timeline and must reverse when the user scrolls up. Do not also pin with ScrollTrigger.
+- With motion allowed and a viewport at least 650px tall, CSS `position: sticky` pins the stage on desktop and mobile. GSAP scrubs a timeline and reverses when the user scrolls up. The trigger reads the sticky stage’s computed pixel offset and height. Do not also pin with ScrollTrigger.
 - Scope tweens with `gsap.context` to `.story-stage`. The static stacked phones must not receive inline styles.
-- Use `fromTo` with an explicit visible end state. A GSAP `from()` tween treats the element’s current CSS opacity as both start and end, so text that starts at `opacity: 0` never appears. Only `.layer-details` and `.layer-found` start hidden in CSS. Their children must not.
-- Phones, `prefers-reduced-motion: reduce`, and no JavaScript: three stacked scenes. The stage is hidden. The page, including signup, works without animation.
-- Do not set `overflow: hidden` on `html` or `body`. That breaks sticky. The hero composition uses `overflow: clip` on small screens so the paper does not widen the page.
+- Use `fromTo` with an explicit visible end state. A GSAP `from()` tween treats the element’s current CSS opacity as both start and end, so text that starts at `opacity: 0` never appears. Only `.layer-ask` and `.layer-found` inside the animated stage start hidden in CSS.
+- Short viewports, `prefers-reduced-motion: reduce`, and no JavaScript get three stacked scenes. The sticky stage is enabled only after the client loads the animation.
+- Do not set `overflow: hidden` on `html` or `body`. That breaks sticky. The animated class is `is-animated`, added only after the client loads GSAP.
 
 ## Signup
 

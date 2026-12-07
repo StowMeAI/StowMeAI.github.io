@@ -12,10 +12,9 @@ export function SignupSection({
   return (
     <section className="band" id="waitlist" aria-labelledby="signup-title">
       <div className="wrap signup">
-        <h2 id="signup-title">Want to try it early?</h2>
+        <h2 id="signup-title">Want to try StowMe?</h2>
         <p className="lede">
-          Leave your email if you’d like to test a beta, or just hear how it’s going. We’ll only write about
-          the option you choose. The list is interest, not access to the app.
+          Sign up to hear when there’s a beta to try, or get the occasional update.
         </p>
         <Suspense fallback={<p className="pending">Loading the signup form.</p>}>
           <SignupGate searchParams={searchParams} />
@@ -47,15 +46,15 @@ export function Connect() {
     <section className="section connect">
       <div className="wrap connect-grid">
         <article>
-          <h2>Follow along.</h2>
-          <p>Notes from the work, on Instagram.</p>
+          <h2>Follow the build.</h2>
+          <p>See what we’re working on.</p>
           <Suspense fallback={<p className="pending">Loading the Instagram link.</p>}>
             <InstagramAction />
           </Suspense>
         </article>
         <article>
-          <h2>Want to write to us?</h2>
-          <p>A question or an idea is welcome.</p>
+          <h2>Have a question or an idea?</h2>
+          <p>We’d love to hear from you.</p>
           <Suspense fallback={<p className="pending">Loading the contact link.</p>}>
             <ContactAction />
           </Suspense>
@@ -69,7 +68,7 @@ async function InstagramAction() {
   await connection();
   const url = getSiteConfig().instagramUrl;
   if (!url) {
-    return <p className="pending">The Instagram link isn’t set on this preview yet.</p>;
+    return <p className="pending">The Instagram link isn’t available yet.</p>;
   }
   return (
     <a className="outline" href={url} target="_blank" rel="noopener noreferrer">
@@ -82,7 +81,7 @@ async function ContactAction() {
   await connection();
   const href = getSiteConfig().contactHref;
   if (!href) {
-    return <p className="pending">A contact address isn’t set on this preview yet.</p>;
+    return <p className="pending">Contact details aren’t available yet.</p>;
   }
   const external = href.startsWith("http");
   return (
