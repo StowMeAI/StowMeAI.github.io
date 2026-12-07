@@ -21,13 +21,13 @@ const serif = Instrument_Serif({
 export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteConfig().origin;
   const description =
-    "A photo, a voice note, a useful link. Keep what matters together, and find it when you need it. An iPhone app in development.";
+    "You keep a reel, a photo, or a note because you’ll need it later. StowMe is an iPhone app in development, so you can find it again from the detail you remember.";
   return {
     metadataBase: origin ? new URL(origin) : undefined,
-    title: "StowMe — Keep the moment. Find the detail.",
+    title: "StowMe — Get back to what you saved.",
     description,
     openGraph: {
-      title: "StowMe — Keep the moment. Find the detail.",
+      title: "StowMe — Get back to what you saved.",
       description,
       siteName: "StowMe",
       type: "website",
@@ -37,7 +37,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <a className="skip" href="#content">
           Skip to content

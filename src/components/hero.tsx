@@ -1,5 +1,4 @@
-import { PreviewPhone } from "./preview-phone";
-import { WorkshopNotice } from "./workshop-notice";
+import { EventPhone } from "./events";
 
 export function Hero() {
   return (
@@ -8,10 +7,12 @@ export function Hero() {
         <div className="hero-copy">
           <p className="status">An iPhone app in development</p>
           <h1 id="hero-title">
-            Keep the moment. <em>Find the detail.</em>
+            Get back to
+            <br /> what you <em>saved.</em>
           </h1>
           <p className="lede">
-            A photo, a voice note, a useful link. Keep what matters together, and find it when you need it.
+            You keep a reel, a photo, or a note because you’ll need it later. Then you remember one detail
+            and can’t find the thing itself. StowMe is for that.
           </p>
           <div className="hero-actions">
             <a className="button" href="#waitlist">
@@ -23,15 +24,13 @@ export function Hero() {
           </div>
         </div>
         <figure className="hero-composition">
-          <div className="hero-paper" aria-hidden="true">
-            <WorkshopNotice />
-          </div>
           <div className="hero-phone">
-            <PreviewPhone scene="saved" decorative />
+            <EventPhone scene="found" decorative />
           </div>
           <figcaption className="sample-label">
             <span className="sr-only">
-              A Repair Workshop notice, Saturday, 10:30 AM, Studio 4, saved in StowMe.
+              You ask, “Hey, do I have any upcoming events?” StowMe answers from a saved Film Club photo:
+              Friday, December 12, 7:00 PM, Student Center, Room 214.
             </span>
             Sample preview
           </figcaption>

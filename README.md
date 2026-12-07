@@ -1,6 +1,8 @@
 # StowMe website
 
-A beta landing page for StowMe. It explains the promise, shows one saved workshop notice being found again, and collects interest for an early version.
+A beta landing page for StowMe. It explains why the app exists: you save something because you’ll need it, then you remember one detail and can’t find the thing. The page shows one saved pasta reel being asked for and brought back, and collects interest for an early version.
+
+The header switches between light and dark. With no saved choice, the page follows the system. A saved choice is kept in `localStorage` as `theme`. In dark mode the sample phone uses the app’s dark canvas, surface, and field colors. The paper notice stays light.
 
 ## Run it
 
@@ -44,7 +46,7 @@ The form posts without JavaScript. With JavaScript it stays on the page and show
 
 ## Scroll story
 
-The same fictional Repair Workshop notice moves through three states: saved, details and a short summary, then a search for “repair workshop”. On a wide screen with motion allowed, that sequence sticks and follows the scroll in both directions. Phones, reduced motion, and browsers without JavaScript get the three scenes in a stack. A short voice-note sample sits after the story and does not play audio.
+One saved pasta reel moves through three states in the sample chat: the reel is saved, you ask where the lemon recipe from a couple of weeks ago went, and StowMe answers with that reel. On a wide screen with motion allowed, that sequence sticks and follows the scroll in both directions. Phones, reduced motion, and browsers without JavaScript get the three scenes in a stack. The Film Club photo has the same scroll: the photo is saved, you ask “Hey, do I have any upcoming events?”, and Friday, December 12, 7:00 PM, Student Center, Room 214 come back. A short voice-note sample does not play audio. The reel reply returns the reel you saved. It does not claim the video was watched or transcribed.
 
 Sample interface drawings are labeled “Sample preview”. They are not screenshots of the iPhone app.
 
@@ -60,6 +62,7 @@ Checked on December 6, 2026:
 - At a 390px width, the page does not scroll sideways. The headline and waitlist come before the phone. The signup section says an email cannot be saved, and the button is disabled.
 - With no signup endpoint, `POST /api/signup` returns 503 and does not include the address in the response.
 - With a local endpoint, a valid beta signup returns the registered message, sends the bearer token, and posts the address, intent, and source. An invalid address returns 400. The success message says interest was registered, not that the person has the app.
+- Dark mode follows the system until the header control saves a choice. The page turns warm near-black. The sample phone uses the app’s black canvas, with dark gray search and summary fields, while the paper notice stays light. Checked on a desktop layout and at 390px wide, with no sideways scrolling.
 
 ## What is still needed before launch
 

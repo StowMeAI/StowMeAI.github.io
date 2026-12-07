@@ -1,26 +1,102 @@
-import Image from "next/image";
-import { WorkshopNotice } from "./workshop-notice";
+import type { ReactNode } from "react";
+import { ReelStill } from "./reel-still";
 
-type PreviewScene = "saved" | "details" | "found" | "all";
+export type PreviewScene = "saved" | "ask" | "found" | "all";
 
-function AppBar({ label }: { label: string }) {
+function ChatChrome() {
   return (
-    <div className="app-bar">
-      <span className="app-name">
-        <Image src="/mark.png" alt="" width={16} height={16} />
-        StowMe
+    <div className="chat-top">
+      <div>
+        <p className="chat-title">
+          Your chat <span aria-hidden="true">▾</span>
+        </p>
+        <p className="chat-sub">Organize your thoughts</p>
+      </div>
+      <span className="voice-pill">
+        <svg viewBox="0 0 16 10" aria-hidden="true">
+          <rect x="1" y="3" width="2" height="4" rx="1" />
+          <rect x="5" y="1" width="2" height="8" rx="1" />
+          <rect x="9" y="2" width="2" height="6" rx="1" />
+          <rect x="13" y="3" width="2" height="4" rx="1" />
+        </svg>
+        Voice mode
       </span>
-      <span>{label}</span>
     </div>
   );
 }
 
-function SearchGlyph() {
+function Composer() {
   return (
-    <svg className="search-glyph" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10.4 10.4 L13.2 13.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <div className="composer">
+      <span>Message or ask about your notes…</span>
+    </div>
+  );
+}
+
+export function PhoneFrame({
+  decorative = false,
+  children,
+}: {
+  decorative?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="phone" aria-hidden={decorative || undefined}>
+      <div className="phone-screen chat-screen">
+        <ChatChrome />
+        <div className="chat-stack">{children}</div>
+        <Composer />
+        <Tabs />
+      </div>
+    </div>
+  );
+}
+
+function Tabs() {
+  const tabs = ["To-do", "Calendar", "Chat", "Notes", "Reminders"];
+  return (
+    <div className="tab-bar">
+      {tabs.map((tab) => (
+        <span key={tab} className={tab === "Chat" ? "is-current" : undefined}>
+          {tab}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function SavedReel() {
+  return (
+    <div className="saved-reel">
+      <div className="reel-thumb">
+        <ReelStill />
+      </div>
+      <div>
+        <p className="reel-title">Lemon ricotta pasta</p>
+        <p className="reel-kind">Reel · 2 weeks ago</p>
+      </div>
+    </div>
+  );
+}
+
+function AskBubble() {
+  return <p className="ask-bubble">Hey, I saved some lemon recipe a couple weeks ago, where is it?</p>;
+}
+
+function ReelReply() {
+  return (
+    <div className="reel-reply story-reply">
+      <p className="assistant-name">StowMe</p>
+      <p className="assistant-line">Here’s the reel from a couple weeks ago.</p>
+      <div className="video-card">
+        <div className="reel-thumb">
+          <ReelStill />
+          <span className="play" aria-hidden="true" />
+        </div>
+        <p className="reel-title">Lemon ricotta pasta</p>
+        <p className="reel-kind">Reel</p>
+      </div>
+    </div>
   );
 }
 
@@ -32,53 +108,27 @@ export function PreviewPhone({
   decorative?: boolean;
 }) {
   const showSaved = scene === "saved" || scene === "all";
-  const showDetails = scene === "details" || scene === "all";
+  const showAsk = scene === "ask" || scene === "all";
   const showFound = scene === "found" || scene === "all";
 
   return (
-    <div className="phone">
-      <div className="phone-screen">
-        {showSaved ? (
-          <div className="layer layer-saved">
-            <AppBar label="Saved" />
-            <div className="shot">
-              <WorkshopNotice labelId={scene === "saved" && !decorative ? "saved-notice" : undefined} />
-            </div>
-          </div>
-        ) : null}
-        {showDetails ? (
-          <div className={scene === "details" ? "layer layer-details is-static" : "layer layer-details"}>
-            <AppBar label="Details" />
-            <div className="notice-crop">
-              <WorkshopNotice />
-            </div>
-            <div className="ocr">
-              <p className="ocr-line">Repair Workshop</p>
-              <p className="ocr-line">Saturday, 10:30 AM</p>
-              <p className="ocr-line">Studio 4</p>
-            </div>
-            <p className="summary">Saturday at 10:30 AM in Studio 4. Bring the piece you want to fix.</p>
-          </div>
-        ) : null}
-        {showFound ? (
-          <div className={scene === "found" ? "layer layer-found is-static" : "layer layer-found"}>
-            <AppBar label="Search" />
-            <div className="search-field">
-              <SearchGlyph />
-              <span>repair workshop</span>
-            </div>
-            <div className="search-result">
-              <div className="thumb">
-                <WorkshopNotice />
-              </div>
-              <div>
-                <p className="result-title">Repair Workshop</p>
-                <p className="result-meta">Saturday, 10:30 AM · Studio 4</p>
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </div>
-    </div>
+    <PhoneFrame decorative={decorative}>
+      {showSaved ? (
+        <div className="layer layer-saved">
+          <SavedReel />
+        </div>
+      ) : null}
+      {showAsk ? (
+        <div className={scene === "ask" ? "layer layer-ask is-static" : "layer layer-ask"}>
+          <AskBubble />
+        </div>
+      ) : null}
+      {showFound ? (
+        <div className={scene === "found" ? "layer layer-found is-static" : "layer layer-found"}>
+          <AskBubble />
+          <ReelReply />
+        </div>
+      ) : null}
+    </PhoneFrame>
   );
 }

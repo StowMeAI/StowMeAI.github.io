@@ -3,25 +3,25 @@ export function VoiceNote() {
     <section className="section voice" aria-labelledby="voice-title">
       <div className="wrap voice-grid">
         <div>
-          <h2 id="voice-title">A sentence you can return to.</h2>
+          <h2 id="voice-title">A voice note works the same way.</h2>
           <p className="lede">
-            A voice note can bring you back to the line you meant, still tied to its place in the recording.
+            You can ask out loud, too. The part you need stays marked, so you can get back to it.
           </p>
         </div>
         <figure className="voice-card">
           <svg className="waveform" viewBox="0 0 320 72" aria-hidden="true">
-            <g fill="#D9D0C2">
+            <g className="wave-dim">
               {bars(false)}
             </g>
-            <g fill="#FADF5C">
+            <g className="wave-hot">
               {bars(true)}
             </g>
           </svg>
           <p className="transcript">
-            Leave it on the bench.{" "}
+            Do I have anything coming up?{" "}
             <mark>
-              Repair workshop, Saturday at 10:30, Studio 4.
-              <span className="time">0:08</span>
+              Film Club, Friday at 7, Student Center.
+              <span className="time">0:06</span>
             </mark>
           </p>
           <figcaption className="sample-label">Sample preview</figcaption>

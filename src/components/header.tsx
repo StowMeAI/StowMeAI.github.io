@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   return (
@@ -8,9 +9,12 @@ export function Header() {
           <Image src="/mark.png" alt="" width={36} height={36} priority />
           <span>StowMe</span>
         </a>
-        <a className="text-link" href="#waitlist">
-          Join the beta waitlist
-        </a>
+        <div className="header-actions">
+          <ThemeToggle />
+          <a className="text-link" href="#waitlist">
+            Join the beta waitlist
+          </a>
+        </div>
       </div>
     </header>
   );

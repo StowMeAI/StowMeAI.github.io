@@ -1,27 +1,29 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { PreviewPhone } from "./preview-phone";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { PreviewPhone, type PreviewScene } from "./preview-phone";
 
-const scenes = [
-  {
-    caption: "Worth keeping.",
-    text: "A photo of the workshop notice is saved as you saw it: Repair Workshop, Saturday, 10:30 AM, Studio 4.",
-    scene: "saved" as const,
-  },
-  {
-    caption: "The useful details, within reach.",
-    text: "The words on the notice become visible, followed by a short summary.",
-    scene: "details" as const,
-  },
-  {
-    caption: "There when you need it.",
-    text: "A search for “repair workshop” brings that same notice back.",
-    scene: "found" as const,
-  },
-];
+export type StoryScene = {
+  caption: string;
+  text: string;
+  scene: Exclude<PreviewScene, "all">;
+};
 
-export function ScrollStory() {
+export function ScrollSequence({
+  id,
+  titleId,
+  title,
+  intro,
+  scenes,
+  phone,
+}: {
+  id: string;
+  titleId: string;
+  title: string;
+  intro: string;
+  scenes: StoryScene[];
+  phone: (scene: PreviewScene, decorative?: boolean) => ReactNode;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -78,12 +80,11 @@ export function ScrollStory() {
 
           timeline
             .to(".story-stage .layer-saved", { autoAlpha: 0, y: -16, duration: 0.4 }, 1)
-            .fromTo(".story-stage .layer-details", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 1)
-            .fromTo(".story-stage .ocr-line", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.22 }, 1.2)
-            .fromTo(".story-stage .summary", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 1.62)
-            .to(".story-stage .layer-details", { autoAlpha: 0, duration: 0.36 }, 2)
+            .fromTo(".story-stage .layer-ask", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 1)
+            .fromTo(".story-stage .layer-ask .ask-bubble", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 1.15)
+            .to(".story-stage .layer-ask", { autoAlpha: 0, duration: 0.36 }, 2)
             .fromTo(".story-stage .layer-found", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.36 }, 2)
-            .fromTo(".story-stage .search-result", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 2.22)
+            .fromTo(".story-stage .story-reply", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 2.22)
             .to({}, { duration: 0.01 }, 3);
         }, section);
         ScrollTrigger.refresh();
@@ -107,19 +108,19 @@ export function ScrollStory() {
   }, []);
 
   return (
-    <section className="story" id="how-it-works" ref={sectionRef} aria-labelledby="story-title">
+    <section className="story" id={id} ref={sectionRef} aria-labelledby={titleId}>
       <div className="story-sticky">
         <div className="wrap story-grid">
           <div className="story-copy">
-            <h2 id="story-title">One notice, kept.</h2>
-            <p className="story-intro">A workshop notice is saved, read, and then found again.</p>
+            <h2 id={titleId}>{title}</h2>
+            <p className="story-intro">{intro}</p>
             <div className="story-scenes">
               {scenes.map((scene) => (
                 <article className="story-scene" key={scene.scene} data-scene={scene.scene}>
                   <h3>{scene.caption}</h3>
                   <p>{scene.text}</p>
                   <figure className="scene-figure">
-                    <PreviewPhone scene={scene.scene} />
+                    {phone(scene.scene)}
                     <figcaption className="sample-label">Sample preview</figcaption>
                   </figure>
                 </article>
@@ -127,11 +128,42 @@ export function ScrollStory() {
             </div>
           </div>
           <div className="story-stage" aria-hidden="true">
-            <PreviewPhone scene="all" decorative />
+            {phone("all", true)}
             <p className="sample-label">Sample preview</p>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+const scenes = [
+  {
+    caption: "You save the reel.",
+    text: "Lemon ricotta pasta stays in StowMe as the reel you kept.",
+    scene: "saved" as const,
+  },
+  {
+    caption: "You ask for it your way.",
+    text: "“Hey, I saved some lemon recipe a couple weeks ago, where is it?”",
+    scene: "ask" as const,
+  },
+  {
+    caption: "That reel comes back.",
+    text: "StowMe answers, “Here’s the reel from a couple weeks ago,” and shows that same reel.",
+    scene: "found" as const,
+  },
+];
+
+export function ScrollStory() {
+  return (
+    <ScrollSequence
+      id="how-it-works"
+      titleId="story-title"
+      title="Ask, and the reel comes back."
+      intro="You save a lemon recipe reel. A couple of weeks later you ask where it went, and StowMe returns that reel."
+      scenes={scenes}
+      phone={(scene, decorative) => <PreviewPhone scene={scene} decorative={decorative} />}
+    />
   );
 }

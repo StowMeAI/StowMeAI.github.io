@@ -12,9 +12,10 @@ export function SignupSection({
   return (
     <section className="band" id="waitlist" aria-labelledby="signup-title">
       <div className="wrap signup">
-        <h2 id="signup-title">Help shape what StowMe becomes.</h2>
+        <h2 id="signup-title">Want to try it early?</h2>
         <p className="lede">
-          Interested in trying an early version? Leave your email, and we’ll be in touch about beta access.
+          Leave your email if you’d like to test a beta, or just hear how it’s going. We’ll only write about
+          the option you choose. The list is interest, not access to the app.
         </p>
         <Suspense fallback={<p className="pending">Loading the signup form.</p>}>
           <SignupGate searchParams={searchParams} />
@@ -46,14 +47,15 @@ export function Connect() {
     <section className="section connect">
       <div className="wrap connect-grid">
         <article>
-          <h2>Follow the build.</h2>
-          <p>Updates, small wins, and what we’re working on.</p>
+          <h2>Follow along.</h2>
+          <p>Notes from the work, on Instagram.</p>
           <Suspense fallback={<p className="pending">Loading the Instagram link.</p>}>
             <InstagramAction />
           </Suspense>
         </article>
         <article>
-          <h2>Have a question, an idea, or want to talk?</h2>
+          <h2>Want to write to us?</h2>
+          <p>A question or an idea is welcome.</p>
           <Suspense fallback={<p className="pending">Loading the contact link.</p>}>
             <ContactAction />
           </Suspense>
