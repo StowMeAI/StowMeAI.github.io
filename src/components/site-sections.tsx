@@ -1,43 +1,33 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getSiteConfig } from "@/lib/site";
-import { readSignupTicket } from "@/lib/signup";
-import { SignupForm } from "./signup-form";
 
-export function SignupSection({
-  searchParams,
-}: {
-  searchParams: Promise<{ ticket?: string | string[] }>;
-}) {
+export function SignupSection() {
   return (
     <section className="band" id="waitlist" aria-labelledby="signup-title">
       <div className="wrap signup">
         <h2 id="signup-title">Want to try StowMe?</h2>
         <p className="lede">
-          Sign up to hear when there’s a beta to try, or get the occasional update.
+          Leave your details on the beta form. We’ll email you when there’s an early version to try.
         </p>
-        <Suspense fallback={<p className="pending">Loading the signup form.</p>}>
-          <SignupGate searchParams={searchParams} />
+        <Suspense fallback={<p className="pending">Loading the beta form.</p>}>
+          <BetaFormLink />
         </Suspense>
       </div>
     </section>
   );
 }
 
-async function SignupGate({
-  searchParams,
-}: {
-  searchParams: Promise<{ ticket?: string | string[] }>;
-}) {
+async function BetaFormLink() {
   await connection();
-  const params = await searchParams;
-  const config = getSiteConfig();
+  const url = getSiteConfig().betaFormUrl;
+  if (!url) {
+    return <p className="pending">The beta form isn’t available yet.</p>;
+  }
   return (
-    <SignupForm
-      configured={config.signupEndpoint !== null}
-      status={readSignupTicket(params.ticket)}
-      privacyUrl={config.privacyUrl}
-    />
+    <a className="button" href={url} target="_blank" rel="noopener noreferrer">
+      Join the beta waitlist
+    </a>
   );
 }
 

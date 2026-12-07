@@ -1,4 +1,5 @@
-import { EventPhone } from "./events";
+import { EventPhoto } from "./event-photo";
+import { ReelStill } from "./reel-still";
 
 export function Hero() {
   return (
@@ -23,19 +24,39 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <figure className="hero-composition">
-          <div className="hero-phone">
-            <EventPhone scene="found" decorative />
+        <figure className="hero-keeps">
+          <div className="keep keep-photo">
+            <EventPhoto />
+            <p>A flyer</p>
+          </div>
+          <div className="keep keep-reel">
+            <ReelStill />
+            <p>A reel</p>
+          </div>
+          <div className="keep keep-voice">
+            <VoiceBars />
+            <p>A voice note</p>
           </div>
           <figcaption className="sample-label">
             <span className="sr-only">
-              StowMe finds the Film Club details in a saved photo. Friday, December 12 at 7:00 PM in the
-              Student Center, Room 214.
+              Three things saved in StowMe: a Film Club flyer, a lemon pasta reel, and a voice note about
+              meeting Maya.
             </span>
-            Sample preview
+            What you keep
           </figcaption>
         </figure>
       </div>
     </section>
+  );
+}
+
+function VoiceBars() {
+  const heights = [10, 18, 12, 24, 16, 28, 14, 22, 12, 20, 16, 26];
+  return (
+    <svg className="keep-wave" viewBox="0 0 168 36" aria-hidden="true">
+      {heights.map((height, index) => (
+        <rect key={index} x={4 + index * 14} y={(36 - height) / 2} width="6" height={height} rx="3" />
+      ))}
+    </svg>
   );
 }

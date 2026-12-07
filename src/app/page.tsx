@@ -7,11 +7,7 @@ import { ScrollStory } from "@/components/scroll-story";
 import { Vision } from "@/components/vision";
 import { VoiceNote } from "@/components/voice-note";
 
-export default function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ ticket?: string | string[] }>;
-}) {
+export default function Page() {
   return (
     <>
       <Header />
@@ -22,7 +18,7 @@ export default function Page({
         <VoiceNote />
         <Vision />
         <Privacy />
-        <SignupSection searchParams={searchParams} />
+        <SignupSection />
         <Connect />
       </main>
       <Footer />

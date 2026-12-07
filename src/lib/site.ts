@@ -3,8 +3,7 @@ export type SiteConfig = {
   instagramUrl: string | null;
   contactHref: string | null;
   privacyUrl: string | null;
-  signupEndpoint: string | null;
-  signupApiKey: string | null;
+  betaFormUrl: string | null;
 };
 
 function clean(value: string | undefined): string | null {
@@ -51,7 +50,6 @@ export function getSiteConfig(
     instagramUrl: parseHttpUrl(env.INSTAGRAM_URL),
     contactHref: parseContactHref(env.CONTACT_URL),
     privacyUrl: parseHttpUrl(env.PRIVACY_URL),
-    signupEndpoint: parseHttpUrl(env.SIGNUP_ENDPOINT),
-    signupApiKey: clean(env.SIGNUP_API_KEY),
+    betaFormUrl: parseHttpUrl(env.BETA_FORM_URL),
   };
 }

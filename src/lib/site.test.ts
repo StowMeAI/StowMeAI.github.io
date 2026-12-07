@@ -20,20 +20,25 @@ describe("site configuration", () => {
     assert.equal(parseContactHref("mailto:not-an-email"), null);
   });
 
-  it("keeps signup closed when the endpoint is missing or unsafe", () => {
+  it("reads the public links and ignores an unsafe beta form", () => {
     const config = getSiteConfig({
-      SIGNUP_ENDPOINT: "javascript:alert(1)",
-      SIGNUP_API_KEY: " ",
+      BETA_FORM_URL: "javascript:alert(1)",
       INSTAGRAM_URL: "",
       CONTACT_URL: "mailto:team@stowme.ai",
       PRIVACY_URL: "https://stowme.ai/privacy",
       SITE_ORIGIN: "https://stowme.ai",
     });
-    assert.equal(config.signupEndpoint, null);
-    assert.equal(config.signupApiKey, null);
+    assert.equal(config.betaFormUrl, null);
     assert.equal(config.instagramUrl, null);
     assert.equal(config.contactHref, "mailto:team@stowme.ai");
     assert.equal(config.privacyUrl, "https://stowme.ai/privacy");
     assert.equal(config.origin, "https://stowme.ai/");
+  });
+
+  it("accepts a public beta form url", () => {
+    const config = getSiteConfig({
+      BETA_FORM_URL: "https://docs.google.com/forms/d/e/example/viewform",
+    });
+    assert.equal(config.betaFormUrl, "https://docs.google.com/forms/d/e/example/viewform");
   });
 });
