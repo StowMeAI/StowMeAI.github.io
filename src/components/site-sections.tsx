@@ -1,8 +1,7 @@
-import { Suspense } from "react";
-import { connection } from "next/server";
 import { getSiteConfig } from "@/lib/site";
 
 export function SignupSection() {
+  const url = getSiteConfig().betaFormUrl;
   return (
     <section className="band" id="waitlist" aria-labelledby="signup-title">
       <div className="wrap signup">
@@ -10,24 +9,15 @@ export function SignupSection() {
         <p className="lede">
           Leave your details on the beta form. We’ll email you when there’s an early version to try.
         </p>
-        <Suspense fallback={<p className="pending">Loading the beta form.</p>}>
-          <BetaFormLink />
-        </Suspense>
+        {url ? (
+          <a className="button" href={url} target="_blank" rel="noopener noreferrer">
+            Join the beta waitlist
+          </a>
+        ) : (
+          <p className="pending">The beta form isn’t available yet.</p>
+        )}
       </div>
     </section>
-  );
-}
-
-async function BetaFormLink() {
-  await connection();
-  const url = getSiteConfig().betaFormUrl;
-  if (!url) {
-    return <p className="pending">The beta form isn’t available yet.</p>;
-  }
-  return (
-    <a className="button" href={url} target="_blank" rel="noopener noreferrer">
-      Join the beta waitlist
-    </a>
   );
 }
 
@@ -38,24 +28,19 @@ export function Connect() {
         <article>
           <h2>Follow the build.</h2>
           <p>See what we’re working on.</p>
-          <Suspense fallback={<p className="pending">Loading the Instagram link.</p>}>
-            <InstagramAction />
-          </Suspense>
+          <InstagramAction />
         </article>
         <article>
           <h2>Have a question or an idea?</h2>
           <p>We’d love to hear from you.</p>
-          <Suspense fallback={<p className="pending">Loading the contact link.</p>}>
-            <ContactAction />
-          </Suspense>
+          <ContactAction />
         </article>
       </div>
     </section>
   );
 }
 
-async function InstagramAction() {
-  await connection();
+function InstagramAction() {
   const url = getSiteConfig().instagramUrl;
   if (!url) {
     return <p className="pending">The Instagram link isn’t available yet.</p>;
@@ -67,8 +52,7 @@ async function InstagramAction() {
   );
 }
 
-async function ContactAction() {
-  await connection();
+function ContactAction() {
   const href = getSiteConfig().contactHref;
   if (!href) {
     return <p className="pending">Contact details aren’t available yet.</p>;
@@ -93,16 +77,13 @@ export function Footer() {
           <p className="footer-brand">StowMe</p>
           <p className="footer-note">An iPhone app in development.</p>
         </div>
-        <Suspense fallback={null}>
-          <FooterLinks />
-        </Suspense>
+        <FooterLinks />
       </div>
     </footer>
   );
 }
 
-async function FooterLinks() {
-  await connection();
+function FooterLinks() {
   const config = getSiteConfig();
   const links = [
     config.instagramUrl ? { href: config.instagramUrl, label: "Instagram", external: true } : null,
