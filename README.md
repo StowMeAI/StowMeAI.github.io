@@ -46,7 +46,7 @@ The form posts without JavaScript. With JavaScript it stays on the page and show
 
 ## Scroll story
 
-In the first sample, you save a pasta reel link, ask for the lemon pasta reel, and get the original back. In the second, you save a Film Club flyer, ask “When’s Film Club?”, and get the time and place from the photo. Both stories use a single sticky phone on desktop and mobile when the viewport is at least 650 pixels tall and motion is allowed. The phone follows the scroll in both directions. Shorter viewports, reduced motion, and browsers without JavaScript get the scenes in a stack. A short voice-note sample shows a timestamped line from a transcript without playing audio.
+In the first sample, you save a pasta reel link, ask for the lemon pasta reel, and get the original back. In the second, you save a Film Club flyer, ask “When’s Film Club?”, and get the time and place from the photo. Both stories use a single sticky phone on desktop and mobile when the viewport is at least 650 pixels tall and motion is allowed. The phone follows the scroll in both directions. Shorter viewports, reduced motion, and browsers without JavaScript get the scenes in a stack. A third scroll shows a voice note: StowMe hears a meetup with Maya and adds it to the calendar. It does not play audio or jump to an exact line.
 
 Sample interface drawings are labeled “Sample preview”. They are not screenshots of the iPhone app.
 

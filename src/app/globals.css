@@ -703,6 +703,21 @@ h1 em { font-style: italic; }
   color: var(--app-muted);
 }
 
+.voice-clip, .plan-card {
+  margin-top: 0.35rem;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: var(--app-surface);
+}
+
+.voice-clip { color: var(--app-ink); }
+
+.voice-clip .waveform { margin-bottom: 0.55rem; }
+
+.voice-clip p, .plan-card p { font-size: 0.78rem; line-height: 1.35; }
+
+.plan-card .reel-title { margin-top: 0.15rem; }
+
 .privacy-points {
   margin: 0;
   padding: 0;
@@ -999,7 +1014,7 @@ fieldset {
 }
 
 .story.is-animated {
-  height: calc(100svh + clamp(420px, 90svh, 850px));
+  height: calc(100svh + clamp(630px, 135svh, 1280px));
   padding-bottom: 0;
 }
 
