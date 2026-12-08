@@ -142,7 +142,7 @@ export function VoiceNote() {
       id="voice"
       titleId="voice-title"
       title="Who asked for my portfolio?"
-      intro="Priya records a quick recap after the career fair."
+      intro="You recorded a quick recap after the career fair."
       scenes={scenes}
       phone={(scene, decorative) => <VoicePhone scene={scene} decorative={decorative} />}
     />
