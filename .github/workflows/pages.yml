@@ -20,7 +20,7 @@ jobs:
     env:
       SITE_ORIGIN: https://stowme.ai
       INSTAGRAM_URL: https://www.instagram.com/stowme.ai/
-      BETA_FORM_URL: https://docs.google.com/forms/d/e/1FAIpQLSdYCdyewvHVQI8qcQrpE5GyJ1TtzFOjDFlGVWlthC06HqcK9A/viewform
+      BETA_FORM_URL: https://docs.google.com/forms/d/e/1FAIpQLScf5Q21TzQfAAau07BYmLaQePSVCO0igNVmpowhG9WtFll9Yg/viewform?usp=header
       CONTACT_URL: mailto:stowme.ai@gmail.com
     steps:
       - uses: actions/checkout@v4
