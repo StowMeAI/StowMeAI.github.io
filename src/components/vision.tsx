@@ -30,10 +30,10 @@ export function Vision() {
             </svg>
           </div>
           <div className="scrap scrap-note" aria-hidden="true">
-            <p>Friday at 7.</p>
+            <p>Tuesday at 9.</p>
           </div>
           <div className="scrap scrap-link" aria-hidden="true">
-            <p className="link-scrap">Film Club</p>
+            <p className="link-scrap">Room 204</p>
           </div>
           <div className="scrap scrap-doc" aria-hidden="true">
             <span />

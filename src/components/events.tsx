@@ -4,28 +4,23 @@ import { EventPhoto } from "./event-photo";
 import { PhoneFrame, type PreviewScene } from "./preview-phone";
 import { ScrollSequence, type StoryScene } from "./scroll-story";
 
-const eventQuestion = "When’s Film Club?";
-
-const facts = [
-  { label: "Date", value: "Friday, December 12" },
-  { label: "Time", value: "7:00 PM" },
-  { label: "Place", value: "Student Center, Room 214" },
-];
+const eventQuestion = "When’s my stats final?";
+const eventAnswer = "Your stats final is Tuesday at 9 AM in Room 204.";
 
 const scenes: StoryScene[] = [
   {
-    caption: "Snap a photo.",
-    text: "Save the Film Club flyer in StowMe.",
+    caption: "Save the timetable.",
+    text: "The exam sheet stays in StowMe as the photo you took.",
     scene: "saved",
   },
   {
-    caption: "Ask what you need.",
+    caption: "Ask when the exam is.",
     text: `“${eventQuestion}”`,
     scene: "ask",
   },
   {
-    caption: "Get the time and place.",
-    text: "Friday, December 12 at 7:00 PM in the Student Center, Room 214.",
+    caption: "Get the time and room.",
+    text: `“${eventAnswer}”`,
     scene: "found",
   },
 ];
@@ -41,7 +36,7 @@ export function EventPhone({ scene, decorative = false }: { scene: PreviewScene;
         <div className="layer layer-saved">
           <div className="saved-photo">
             <EventPhoto />
-            <p className="reel-title">Film Club</p>
+            <p className="reel-title">Exam timetable</p>
             <p className="reel-kind">Photo</p>
           </div>
         </div>
@@ -56,18 +51,10 @@ export function EventPhone({ scene, decorative = false }: { scene: PreviewScene;
           <p className="ask-bubble">{eventQuestion}</p>
           <div className="story-reply">
             <p className="assistant-name">StowMe</p>
-            <p className="assistant-line">Here’s what the flyer says.</p>
+            <p className="assistant-line">{eventAnswer}</p>
             <div className="reply-photo">
-              <EventPhoto />
+              <EventPhoto highlight />
             </div>
-            <ul className="phone-facts">
-              {facts.map((fact) => (
-                <li key={fact.label}>
-                  <span>{fact.label}</span>
-                  {fact.value}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       ) : null}
@@ -78,10 +65,10 @@ export function EventPhone({ scene, decorative = false }: { scene: PreviewScene;
 export function Events() {
   return (
     <ScrollSequence
-      id="events"
+      id="how-it-works"
       titleId="events-title"
-      title="The details are in the photo."
-      intro="You remember taking a picture of the flyer. Now you need to know when to show up."
+      title="When’s my stats final?"
+      intro="You snapped a photo of the exam timetable. Now you need the time and room."
       scenes={scenes}
       phone={(scene, decorative) => <EventPhone scene={scene} decorative={decorative} />}
     />

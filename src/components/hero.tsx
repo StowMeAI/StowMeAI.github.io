@@ -27,7 +27,7 @@ export function Hero() {
         <figure className="hero-keeps">
           <div className="keep keep-photo">
             <EventPhoto />
-            <p>A flyer</p>
+            <p>A timetable</p>
           </div>
           <div className="keep keep-reel">
             <ReelStill />
@@ -39,8 +39,7 @@ export function Hero() {
           </div>
           <figcaption className="sample-label">
             <span className="sr-only">
-              Three things saved in StowMe: a Film Club flyer, a lemon pasta reel, and a voice note about
-              meeting Maya.
+              Three things saved in StowMe: an exam timetable, a lemon pasta reel, and a voice note.
             </span>
             What you keep
           </figcaption>

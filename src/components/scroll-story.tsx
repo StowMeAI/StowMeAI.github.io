@@ -158,7 +158,7 @@ const scenes = [
 export function ScrollStory() {
   return (
     <ScrollSequence
-      id="how-it-works"
+      id="reel"
       titleId="story-title"
       title="That reel you saved."
       intro="Two weeks later, all you remember is the lemon pasta."

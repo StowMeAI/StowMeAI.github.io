@@ -752,7 +752,41 @@ h1 em { font-style: italic; }
 
 .voice-clip p, .plan-card p { font-size: 0.78rem; line-height: 1.35; }
 
-.plan-card .reel-title { margin-top: 0.15rem; }
+.plan-card .reel-title,
+.source-card .reel-title { margin-top: 0.15rem; }
+
+.source-card {
+  margin-top: 0.55rem;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: var(--app-surface);
+}
+
+.source-wave {
+  width: 88px;
+  margin-bottom: 0.4rem;
+  color: var(--app-ink);
+}
+
+.source-wave .waveform { margin: 0; }
+
+.source-wave.is-settling .waveform rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: source-wave-settle 0.9s ease-out both;
+}
+
+.source-wave.is-settling .waveform rect:nth-child(3n) { animation-delay: 0.05s; }
+.source-wave.is-settling .waveform rect:nth-child(3n + 1) { animation-delay: 0.1s; }
+
+@keyframes source-wave-settle {
+  0% { transform: scaleY(0.35); }
+  35% { transform: scaleY(1.45); }
+  68% { transform: scaleY(0.72); }
+  100% { transform: scaleY(1); }
+}
+
+.source-card p { font-size: 0.78rem; line-height: 1.35; }
 
 .privacy-points {
   margin: 0;
@@ -1134,4 +1168,5 @@ fieldset {
 
 @media (prefers-reduced-motion: reduce) {
   .story-scene { transition: none; }
+  .source-wave.is-settling .waveform rect { animation: none; }
 }

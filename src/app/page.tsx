@@ -13,9 +13,9 @@ export default function Page() {
       <Header />
       <main id="content">
         <Hero />
-        <ScrollStory />
         <Events />
         <VoiceNote />
+        <ScrollStory />
         <Vision />
         <Privacy />
         <SignupSection />

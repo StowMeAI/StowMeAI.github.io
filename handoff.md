@@ -17,7 +17,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-Production check: `npx next start -H 127.0.0.1 -p <port>`. Binding without `-H` can fail in a restricted sandbox because `os.networkInterfaces()` throws.
+`npm run build` writes a static site to `out/`. `next start` does not serve this project, because `output` is `"export"`.
 
 ## Decisions already made
 
@@ -27,18 +27,18 @@ Do not reopen these unless the owner asks.
 - Privacy stays blank until a real policy exists. Do not guess it. Contact is `mailto:stowme.ai@gmail.com`. Instagram is `https://www.instagram.com/stowme.ai/`. The public site origin is `https://stowme.ai`. Beta signup opens the Google Form in `BETA_FORM_URL`. Those values live in `.env.local`, which is not committed.
 - A short voice-note sample is included. It does not play audio and has no play button.
 - Sample interface drawings are original SVG, labeled “Sample preview.” They are not screenshots of the iOS app. No marketing screenshots exist in the app repo.
-- One dominant call to action: “Join the beta waitlist.” Header and hero both go to `#waitlist`. Default intent is “I’d like to test the beta.”
-- Signup success means interest was registered. It does not grant beta access or imply the App Store.
-- Repository creation, commit, push, and publishing wait for an explicit instruction. Do not commit `.env.local` or any file that contains an email address or API key.
+- One dominant call to action: “Join the beta waitlist.” Header and hero go to `#waitlist`. That button opens the Google Form. It does not grant beta access or imply the App Store.
+- The repo is https://github.com/StowMeAI/StowMeAI.github.io. GitHub Actions publishes Pages from `out/`. The custom domain is `stowme.ai`. Do not commit `.env.local`.
+- As of December 7, 2026, public DNS points `stowme.ai` at GitHub Pages, `http://stowme.ai` can serve the site, and GitHub had not issued the HTTPS certificate yet. Do not turn on Enforce HTTPS until that certificate exists.
 - Do not modify the iOS app (`../StowMeAI_Frontend`) or the old early-access site (`Rathish-Rajendran/mnemu-ai-early-access`).
 
 ## Page, in order
 
 1. Header: mark, wordmark, text link to `#waitlist`.
-2. Hero: “An iPhone app in development.” Headline “Where did I save that?” Supporting line: “Save reels, photos, and notes in StowMe. When you need something back, just ask about the detail you remember.” Primary button to `#waitlist`. Secondary “See how it works” to `#how-it-works`. The first screen shows three saved things — a flyer, a reel, and a voice note — and no phone. The chat phones begin in the scroll stories. The copy and the cluster sit together in the middle of the first screen.
-3. Scroll story `#how-it-works`. Title “That reel you saved.” Three states: “Save it for later.”, “Ask for it.”, “Get the original back.” The question is “Can you find that lemon pasta reel I saved?” The reply is “Here’s the reel you saved.” The reel is “Lemon ricotta pasta.” Do not claim the video was watched or transcribed.
-4. Events `#events`, directly after the reel. Title “The details are in the photo.” Three states: “Snap a photo.”, “Ask what you need.”, “Get the time and place.” The question is “When’s Film Club?” The reply is “Here’s what the flyer says.” with Friday, December 12, 7:00 PM, Student Center, Room 214.
-5. Voice `#voice`, the same scroll as the reel and the flyer. Title “Said it. It’s on the calendar.” You say you’ll meet Maya at Film Club, Friday at 7, Student Center. StowMe notices a meetup and adds an event: Meet Maya, Friday, December 12, 7:00 PM, Student Center. Do not show this as jumping to an exact line in the recording. No audio and no play button.
+2. Hero: “An iPhone app in development.” Headline “Where did I save that?” Supporting line: “Save reels, photos, and notes in StowMe. When you need something back, just ask about the detail you remember.” Primary button to `#waitlist`. Secondary “See how it works” to `#how-it-works`, the photo story. The first screen shows three saved things — a timetable, a reel, and a voice note — and no phone. The chat phones begin in the scroll stories. The copy and the cluster sit together in the middle of the first screen.
+3. Photo story `#how-it-works`. Title “When’s my stats final?” Three states: “Save the timetable.”, “Ask when the exam is.”, “Get the time and room.” The question is “When’s my stats final?” The reply is “Your stats final is Tuesday at 9 AM in Room 204.” The sample timetable highlights the Statistics row only in that answer. Sample preview.
+4. Voice `#voice`. Title “Who asked for my portfolio?” Priya’s note: “Ryan from the campus rideshare team asked me to send him my portfolio on Monday.” The question is “Hey, who asked for my portfolio at the career fair?” The reply names Ryan and stops at a source card titled “Career fair recap,” labeled “Voice note.” A small silent waveform on that card rises and falls once, then settles. Reduced motion keeps it still. No highlighted transcript, timestamp, audio, or play button. Sample preview.
+5. Reel `#reel`. Title “That reel you saved.” Three states: “Save it for later.”, “Ask for it.”, “Get the original back.” The question is “Can you find that lemon pasta reel I saved?” The reply is “Here’s the reel you saved.” The reel is “Lemon ricotta pasta.” Do not claim the video was watched or transcribed. Sample preview.
 6. Vision: “Just stow it.” Three benefits: keep photos, voice notes, and links together; pick out details like dates and places; ask for the original or just the detail. A small cluster, including the reel and the club. Not a feature grid, roadmap, or coming-soon list.
 7. Privacy: “Your life. Your data.” Lede “Personal AI should stay personal.” Points: “On-device AI” (read text in a saved photo on the iPhone) and “Saved on your iPhone.” Disclaimer: “Some tasks may use cloud processing in the future.”
 8. Signup `#waitlist`: “Want to try StowMe?” The button opens `BETA_FORM_URL` in a new tab. There is no on-page email form and no signup API. People who fill in the form are emailed later, when there is an early version to try. If the URL is missing, the section says the beta form isn’t available yet.
@@ -92,10 +92,9 @@ There is no signup endpoint and the site does not store email addresses. “Join
 
 ## Next.js 16 constraints
 
-`next.config.ts` sets `cacheComponents: true` and `partialPrefetching: true`. Read `node_modules/next/dist/docs/` before using unfamiliar Next APIs. `AGENTS.md` is regenerated by Next; leave it.
+`next.config.ts` sets `output: "export"` and `images.unoptimized: true`. It does not set `cacheComponents` or `partialPrefetching`. Read `node_modules/next/dist/docs/` before using unfamiliar Next APIs. `AGENTS.md` is regenerated by Next; leave it.
 
-- Do not export `dynamic` or `runtime` from a route while `cacheComponents` is on.
-- The site is a static export (`output: "export"`). Instagram, contact, privacy, and the beta form are read when the site is built. GitHub Actions in `.github/workflows/pages.yml` builds `out/` and publishes GitHub Pages. `public/CNAME` is `stowme.ai`.
+- The site is a static export. Instagram, contact, privacy, and the beta form are read when the site is built. GitHub Actions in `.github/workflows/pages.yml` builds `out/` and publishes GitHub Pages. `public/CNAME` is `stowme.ai`.
 - `SITE_ORIGIN` is read in `generateMetadata` for `metadataBase`. An invalid origin omits `metadataBase`.
 - Page and layout props are explicit types. Do not rely on the generated `PageProps` / `LayoutProps` globals; plain `tsc` does not see them.
 
@@ -109,7 +108,11 @@ There is no signup endpoint and the site does not store email addresses. “Join
 | `src/lib/site.ts` | Env parsing. |
 | `src/lib/site.test.ts` | URL parsing tests. |
 | `src/components/scroll-story.tsx` | Client scroll sequence. |
-| `src/components/preview-phone.tsx` | Sample phone. Scenes: `saved`, `details`, `found`, `all`. |
+| `src/components/preview-phone.tsx` | Sample chat phone. Scenes: `saved`, `ask`, `found`, `all`. |
+| `src/components/events.tsx` | Exam timetable scroll story. |
+| `src/components/voice-note.tsx` | Career-fair voice note scroll story. |
+| `src/components/hero.tsx` | First screen. Flyer, reel, and voice note. No phone. |
+| `src/components/privacy.tsx` | On-device privacy note and the cloud disclaimer. |
 | `src/components/site-sections.tsx` | Beta form link, connect, footer. |
 | `public/mark.png`, `src/app/icon.png` | Brand mark. |
 | `.env.example` | Launch inputs. Copy to `.env.local`. |
@@ -117,28 +120,31 @@ There is no signup endpoint and the site does not store email addresses. “Join
 
 ## Verification already recorded
 
-December 6, 2026. Details are in `README.md`.
+The December 6 notes described an older page: a workshop notice, an on-page email form, and `POST /api/signup`. Ignore those.
 
-- `npm test`: 12 passed.
-- `tsc --noEmit` and `eslint`: clean.
-- `npm run build`: page is a partial prerender. There is no signup API route.
-- Desktop: hero fills the first screen. Story goes saved → details (OCR lines and summary) → search result, and reverse scroll returns to saved.
-- Reduced motion: stacked scenes, no pinned stage.
-- 390px: no horizontal overflow. Headline and waitlist come before the phone.
+Checked later, through December 7, 2026:
 
-Local values for the beta form, Instagram, contact, and site origin live in `.env.local` and are not committed. Privacy is still unset.
+- `npm test`: the URL parsing tests in `src/lib/site.test.ts` passed.
+- `npm run build` wrote a static site to `out/`, including the beta form, Instagram, and `mailto:stowme.ai@gmail.com`.
+- The GitHub Actions deploy succeeded. Pages is published from that workflow.
+- Public DNS for `stowme.ai` returns the four GitHub Pages A records. `www` is a CNAME to `stowmeai.github.io`.
+- `http://stowme.ai` returned the site when requested with those addresses. `https://stowme.ai` still presented the `*.github.io` certificate.
+- The three scroll stories pin when the viewport is at least 650px tall and motion is allowed, and they reverse when scrolling up.
+
+Local values also live in `.env.local`, which is not committed. The same public values are set in `.github/workflows/pages.yml` so the Pages build can see them. Privacy is still unset.
 
 ## Still open, only when the owner asks
 
-- Set `PRIVACY_URL` when a real policy exists. Set the same public env values on the host that serves the site.
-- Create the GitHub repo under the StowMeAI account, commit, push, or publish.
+- Set `PRIVACY_URL` when a real policy exists, in `.env.local` and in the Pages workflow.
+- Turn on Enforce HTTPS after GitHub issues a certificate for `stowme.ai`.
 - Replace sample drawings with real screenshots only if the owner supplies them. Keep the “Sample preview” label until then.
 
 ## Working rules for the next model
 
 - Change the smallest surface that solves the request. Match the existing copy tone.
-- If you change signup, config, or the scroll story, update `README.md` and the tests.
-- Keep emails out of logs, source, tickets, and error messages.
-- Verify UI changes in a browser: desktop and a phone width, scroll forward and back, reduced motion, keyboard, and the closed and configured signup states when those paths change.
+- If you change the beta form, config, or a scroll story, update `README.md` and the tests.
+- Do not add an email-collecting signup endpoint unless the owner asks. The beta list lives in the Google Form.
+- Keep email addresses out of logs and source, other than the public contact address the owner supplied.
+- Verify UI changes in a browser: desktop and a phone width, scroll forward and back, reduced motion, and the waitlist link.
 - `npm test` needs a normal process (tsx opens an IPC pipe). A locked-down sandbox can fail it with `EPERM`.
-- Do not start a second dev server on a port that is already serving this app. Prefer `next start -H 127.0.0.1` for production checks.
+- Do not start a second dev server on a port that is already serving this app. Check a production build by opening `out/index.html` or the deployed site.
