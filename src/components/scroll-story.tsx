@@ -149,7 +149,7 @@ const scenes = [
     scene: "ask" as const,
   },
   {
-    caption: "Get the original back.",
+    caption: "Find the original.",
     text: "StowMe brings back the reel you saved.",
     scene: "found" as const,
   },
@@ -160,7 +160,7 @@ export function ScrollStory() {
     <ScrollSequence
       id="reel"
       titleId="story-title"
-      title="That reel you saved."
+      title="Where’s that pasta reel?"
       intro="Two weeks later, all you remember is the lemon pasta."
       scenes={scenes}
       phone={(scene, decorative) => <PreviewPhone scene={scene} decorative={decorative} />}

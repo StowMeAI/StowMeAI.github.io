@@ -8,12 +8,11 @@ export function Hero() {
         <div className="hero-copy">
           <p className="status">An iPhone app in development</p>
           <h1 id="hero-title">
-            Where did I
-            <br /> <em>save that?</em>
+            Remember less.
+            <br /> <em>Find more.</em>
           </h1>
           <p className="lede">
-            Save reels, photos, and notes in StowMe. When you need something back, just ask about the detail
-            you remember.
+            Save photos, voice notes, and links. When you need something back, ask about the bit you remember.
           </p>
           <div className="hero-actions">
             <a className="button" href="#waitlist">

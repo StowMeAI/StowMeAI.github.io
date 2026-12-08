@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteConfig().origin;
   const title = "StowMe | Find what you saved";
   const description =
-    "Save reels, photos, and notes. Find them again by asking about the detail you remember. StowMe is an iPhone app in development.";
+    "Save photos, voice notes, and links. When you need something back, ask about the bit you remember. An iPhone app in development.";
   return {
     metadataBase: origin ? new URL(origin) : undefined,
     title,

@@ -14,7 +14,7 @@ const scenes: StoryScene[] = [
     scene: "saved",
   },
   {
-    caption: "Ask when the exam is.",
+    caption: "Ask when it starts.",
     text: `“${eventQuestion}”`,
     scene: "ask",
   },
@@ -68,7 +68,7 @@ export function Events() {
       id="how-it-works"
       titleId="events-title"
       title="When’s my stats final?"
-      intro="You snapped a photo of the exam timetable. Now you need the time and room."
+      intro="You saved the timetable. Now you need the time and room."
       scenes={scenes}
       phone={(scene, decorative) => <EventPhone scene={scene} decorative={decorative} />}
     />

@@ -8,7 +8,7 @@ const recorded =
   "Ryan from the campus rideshare team asked me to send him my portfolio on Monday.";
 const voiceQuestion = "Hey, who asked for my portfolio at the career fair?";
 const voiceAnswer =
-  "That was Ryan from the campus rideshare team. You mentioned him in your career fair recap.";
+  "Ryan from the campus rideshare team. You mentioned him in your career fair recap.";
 
 const scenes: StoryScene[] = [
   {
@@ -17,12 +17,12 @@ const scenes: StoryScene[] = [
     scene: "saved",
   },
   {
-    caption: "Ask who asked.",
+    caption: "Ask about the portfolio.",
     text: `“${voiceQuestion}”`,
     scene: "ask",
   },
   {
-    caption: "See the note it used.",
+    caption: "Get the answer and the source.",
     text: `“${voiceAnswer}”`,
     scene: "found",
   },
@@ -142,7 +142,7 @@ export function VoiceNote() {
       id="voice"
       titleId="voice-title"
       title="Who asked for my portfolio?"
-      intro="After the career fair, Priya records a quick note about who she met."
+      intro="Priya records a quick recap after the career fair."
       scenes={scenes}
       phone={(scene, decorative) => <VoicePhone scene={scene} decorative={decorative} />}
     />

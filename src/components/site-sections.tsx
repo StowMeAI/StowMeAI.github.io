@@ -5,10 +5,8 @@ export function SignupSection() {
   return (
     <section className="band" id="waitlist" aria-labelledby="signup-title">
       <div className="wrap signup">
-        <h2 id="signup-title">Want to try StowMe?</h2>
-        <p className="lede">
-          Leave your details on the beta form. We’ll email you when there’s an early version to try.
-        </p>
+        <h2 id="signup-title">Want to try StowMe early?</h2>
+        <p className="lede">We’ll email you when there’s a beta to try.</p>
         {url ? (
           <a className="button" href={url} target="_blank" rel="noopener noreferrer">
             Join the beta waitlist
